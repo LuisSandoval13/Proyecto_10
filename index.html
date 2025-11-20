@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Proyecto 10 - Pestañas</title>
+
+    <style>
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: #f1f1f1;
+            padding: 40px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .tabs-container {
+            background: #fff;
+            width: 500px;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .tabs {
+            display: flex;
+            gap: 20px;
+            border-bottom: 2px solid #ddd;
+            margin-bottom: 20px;
+        }
+
+        .tab {
+            padding: 10px 15px;
+            cursor: pointer;
+            color: gray;
+            font-weight: bold;
+            transition: .3s;
+        }
+
+        .active-tab {
+            color: black;
+            border-bottom: 2px solid black;
+        }
+
+        .tab-content {
+            display: none;
+            background: black;
+            color: white;
+            padding: 25px;
+            border-radius: 12px;
+        }
+
+        .show {
+            display: block;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="tabs-container">
+        <div class="tabs">
+            <div class="tab active-tab" data-tab="tab1">Primera</div>
+            <div class="tab" data-tab="tab2">Segunda</div>
+            <div class="tab" data-tab="tab3">Tercera</div>
+            <div class="tab" data-tab="tab4">Cuarta</div>
+        </div>
+
+        <div class="tab-content show" id="tab1">
+            Contenido de la primera pestaña.
+        </div>
+
+        <div class="tab-content" id="tab2">
+            Ahora se muestra el contenido de la segunda pestaña.
+        </div>
+
+        <div class="tab-content" id="tab3">
+            Ejemplo de contenido de la tercera pestaña.
+        </div>
+
+        <div class="tab-content" id="tab4">
+            Área de la cuarta pestaña, puedes agregar cualquier información aquí.
+        </div>
+    </div>
+
+    <script>
+        const tabs = document.querySelectorAll(".tab");
+        const contents = document.querySelectorAll(".tab-content");
+
+        tabs.forEach(tab => {
+            tab.addEventListener("click", () => {
+
+                tabs.forEach(t => t.classList.remove("active-tab"));
+
+                tab.classList.add("active-tab");
+
+                contents.forEach(c => c.classList.remove("show"));
+
+                const target = document.getElementById(tab.dataset.tab);
+                target.classList.add("show");
+            });
+        });
+    </script>
+
+</body>
+
+</html>
+    
